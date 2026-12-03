@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>EcoDrive | Eco Driving Tracker</title>
+<style>
+:root{--green:#166534;--green2:#22c55e;--mint:#dcfce7;--ink:#17251c;--muted:#647568;--bg:#f4f8f3;--card:#fff;--line:#e0e9df;--orange:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(125deg,#123c25,#166534 60%,#26934e);color:white;padding:20px 16px 34px}
+nav{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:850;letter-spacing:.2px}.logo span{color:#86efac}
+nav a{color:white;text-decoration:none;font-size:.92rem;margin-left:14px}
+.hero{max-width:1050px;margin:34px auto 0;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px}
+.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:1.8px;color:#bbf7d0;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:10px 0 14px;letter-spacing:-1.2px}
+.hero p{max-width:610px;color:#e3f5e8;margin:0 0 22px}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;font-size:.95rem;display:inline-block;text-decoration:none}
+.btn-light{background:#fff;color:#14532d}.btn-green{background:var(--green);color:white}.btn-soft{background:var(--mint);color:var(--green)}
+.hero-art{font-size:6.5rem;text-align:center;filter:drop-shadow(0 12px 12px #092e1a55)}
+main{max-width:1050px;margin:-12px auto 40px;padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat,.panel,.feature{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 16px #14351a08}
+.stat .icon{font-size:1.35rem}.stat small{display:block;color:var(--muted);margin-top:8px}.stat strong{display:block;font-size:1.55rem;margin-top:3px}
+.section-title{margin:30px 0 13px;font-size:1.35rem;letter-spacing:-.3px}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.panel h2{font-size:1.15rem;margin:0 0 5px}.sub{font-size:.9rem;color:var(--muted);margin:0 0 18px}
+label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8ca;border-radius:10px;background:#fff;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #22c55e22}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field-full{grid-column:1/-1}
+.hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill{font-size:.75rem;background:var(--mint);color:var(--green);padding:5px 9px;border-radius:99px;font-weight:800}
+.result-number{font-size:2.5rem;font-weight:850;letter-spacing:-1px;margin:10px 0 0}
+.result-number span{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--muted)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.mini{background:#f5f9f4;padding:13px;border-radius:12px}.mini small{display:block;color:var(--muted)}.mini strong{font-size:1.1rem}
+.bar-bg{height:9px;background:#e4eee3;border-radius:99px;overflow:hidden;margin:9px 0 6px}.bar{height:100%;width:0;background:var(--green2);border-radius:99px;transition:width .3s}
+.tip{background:#fff8e7;border:1px solid #f5dfaa;border-radius:12px;padding:13px;font-size:.9rem;margin-top:14px}
+.history-wrap{overflow-x:auto}.history{width:100%;border-collapse:collapse;min-width:470px;font-size:.9rem}.history th,.history td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-size:.78rem}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature .emoji{font-size:1.8rem}.feature h3{margin:8px 0 5px;font-size:1rem}.feature p{margin:0;color:var(--muted);font-size:.88rem}
+.note{font-size:.82rem;color:var(--muted);margin:18px 0}
+footer{text-align:center;padding:24px 16px;background:#e8f2e7;color:#526653;font-size:.85rem}
+footer strong{color:var(--green)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;margin-top:25px}.hero-art{display:none}.stats{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{padding-bottom:18px}nav a{margin-left:8px;font-size:.85rem}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.field-full{grid-column:auto}.stat{padding:14px}.stat strong{font-size:1.35rem}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">🌿 Eco<span>Drive</span></div>
+    <div><a href="#tracker">Trip tracker</a><a href="#tips">Eco tips</a></div>
+  </nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Drive smarter. Breathe cleaner.</div>
+      <h1>Small driving choices.<br>Big environmental impact.</h1>
+      <p>Track your journeys, estimate travel emissions, compare running costs and discover simple ways to make every trip greener.</p>
+      <a class="btn btn-light" href="#tracker">Track a trip ↓</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">🚙🌱</div>
+  </section>
+</header>
+
+<main>
+  <section class="stats" aria-label="Your summary">
+    <div class="stat"><span class="icon">🛣️</span><small>Total distance</small><strong id="totalDistance">0 km</strong></div>
+    <div class="stat"><span class="icon">☁️</span><small>Estimated CO₂</small><strong id="totalCo2">0 kg</strong></div>
+    <div class="stat"><span class="icon">💸</span><small>Estimated travel cost</small><strong id="totalCost">₹0</strong></div>
+    <div class="stat"><span class="icon">🌿</span><small>Trips recorded</small><strong id="tripCount">0</strong></div>
+  </section>
+
+  <h2 class="section-title" id="tracker">Track a journey</h2>
+  <div class="layout">
+    <section class="panel">
+      <h2>Enter your trip details</h2>
+      <p class="sub">Use approximate values if you don't know your exact mileage or electricity use.</p>
+      <form id="tripForm">
+        <div class="fields">
+          <div>
+            <label for="vehicle">Vehicle type</label>
+            <select id="vehicle">
+              <option value="petrol">Petrol vehicle</option>
+              <option value="diesel">Diesel vehicle</option>
+              <option value="hybrid">Hybrid vehicle</option>
+              <option value="ev">Electric vehicle (EV)</option>
+              <option value="bus">Public bus</option>
+              <option value="train">Local / suburban train</option>
+              <option value="cycle">Bicycle / walking</option>
+            </select>
+          </div>
+          <div>
+            <label for="distance">Distance (km)</label>
+            <input id="distance" type="number" min="0.1" max="10000" step="0.1" placeholder="e.g. 12.5" required>
+          </div>
+          <div>
+            <label for="efficiency" id="efficiencyLabel">Mileage (km per litre)</label>
+            <input id="efficiency" type="number" min="0.1" max="200" step="0.1" value="15" required>
+            <div class="hint" id="efficiencyHint">Typical value; change to match your vehicle.</div>
+          </div>
+          <div>
+            <label for="unitCost" id="costLabel">Fuel price (₹/litre)</label>
+            <input id="unitCost" type="number" min="0" max="10000" step="0.1" value="105" required>
+          </div>
+          <div class="field-full">
+            <label for="tripName">Trip name (optional)</label>
+            <input id="tripName" type="text" maxlength="60" placeholder="e.g. Home to college">
+          </div>
+        </div>
+        <button class="btn btn-green" type="submit">Calculate & save trip</button>
+        <button class="btn btn-soft" type="button" id="resetForm">Reset fields</button>
+      </form>
+      <p class="note">Estimates only: actual emissions and costs vary by vehicle, fuel, electricity source, traffic and driving conditions.</p>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="result-top"><h2>Your trip result</h2><span class="pill" id="scorePill">Ready</span></div>
+      <p class="sub" id="resultSubtitle">Your results will appear here after you calculate a trip.</p>
+      <div class="result-number" id="tripCo2">— <span>kg CO₂</span></div>
+      <div class="result-grid">
+        <div class="mini"><small>Estimated trip cost</small><strong id="tripCost">—</strong></div>
+        <div class="mini"><small>CO₂ per km</small><strong id="perKm">—</strong></div>
+      </div>
+      <label>Eco-driving score</label>
+      <div class="bar-bg"><div class="bar" id="scoreBar"></div></div>
+      <div id="scoreText" class="sub">Choose a vehicle and enter your distance to begin.</div>
+      <div class="tip" id="tipBox">💡 Tip: Smooth acceleration and maintaining steady speed can help reduce fuel or energy use.</div>
+    </section>
+  </div>
+
+  <h2 class="section-title">Your trip history</h2>
+  <section class="panel">
+    <div class="result-top"><div><h2>Recent journeys</h2><p class="sub">Saved only in this browser on this device.</p></div><button class="btn btn-soft" type="button" id="clearHistory">Clear history</button></div>
+    <div class="history-wrap">
+      <table class="history">
+        <thead><tr><th>Trip</th><th>Vehicle</th><th>Distance</th><th>CO₂</th><th>Cost</th></tr></thead>
+        <tbody id="historyBody"><tr><td colspan="5" class="empty">No trips yet. Add your first trip above.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="tips">Simple ways to drive greener</h2>
+  <section class="features">
+    <article class="feature"><div class="emoji">🟢</div><h3>Accelerate smoothly</h3><p>Avoid sudden starts and hard braking. Anticipate traffic and keep a steady pace when safe.</p></article>
+    <article class="feature"><div class="emoji">🛞</div><h3>Maintain your vehicle</h3><p>Keep tyres properly inflated and service your vehicle as recommended by the manufacturer.</p></article>
+    <article class="feature"><div class="emoji">🚆</div><h3>Choose shared travel</h3><p>For suitable journeys, consider walking, cycling, buses, trains or sharing a ride.</p></article>
+  </section>
+  <p class="note"><strong>Project note:</strong> This educational tool uses simplified, illustrative emission factors: petrol 2.31 kg CO₂/litre, diesel 2.68 kg CO₂/litre, hybrid 1.5 kg CO₂/km (illustrative), EV 0.10 kg CO₂/km (illustrative grid estimate), bus 0.10 kg CO₂/passenger-km, train 0.04 kg CO₂/passenger-km, and walking/cycling 0 direct tailpipe CO₂. These are not official real-time measurements; local electricity and occupancy can change results.</p>
+</main>
+<footer><strong>EcoDrive</strong> · Environmental Studies Web Project<br>Learn about sustainable travel, one journey at a time.</footer>
+
+<script>
+const factors = {
+  petrol: {name:"Petrol", mode:"fuel", emission:2.31, defaultEfficiency:15, defaultCost:105, label:"Mileage (km per litre)", costLabel:"Fuel price (₹/litre)", hint:"Typical value; change to match your vehicle.", tip:"Combine errands into one trip and avoid unnecessary idling."},
+  diesel: {name:"Diesel", mode:"fuel", emission:2.68, defaultEfficiency:18, defaultCost:92, label:"Mileage (km per litre)", costLabel:"Fuel price (₹/litre)", hint:"Typical value; change to match your vehicle.", tip:"Avoid aggressive acceleration and keep tyres properly inflated."},
+  hybrid: {name:"Hybrid", mode:"distance", emission:1.5, defaultEfficiency:20, defaultCost:105, label:"Mileage (km per litre)", costLabel:"Fuel price (₹/litre)", hint:"Cost uses approximate fuel mileage; emissions use an illustrative per-km estimate.", tip:"Gentle acceleration and steady speeds can improve hybrid efficiency."},
+  ev: {name:"Electric vehicle", mode:"electric", emission:0.10, defaultEfficiency:0.15, defaultCost:8, label:"Electricity use (kWh per km)", costLabel:"Electricity price (₹/kWh)", hint:"Example: 0.15 kWh/km. Adjust for your EV.", tip:"Charging from cleaner electricity can reduce an EV's overall footprint."},
+  bus: {name:"Public bus", mode:"public", emission:0.10, defaultEfficiency:1, defaultCost:0, label:"Passengers / vehicle? (use 1)", costLabel:"Cost for this trip (₹)", hint:"CO₂ estimate is per passenger-km; enter your fare as the cost.", tip:"Public transport can lower emissions per passenger compared with a single-occupant car."},
+  train: {name:"Local / suburban train", mode:"public", emission:0.04, defaultEfficiency:1, defaultCost:0, label:"Passengers / vehicle? (use 1)", costLabel:"Fare for this trip (₹)", hint:"CO₂ estimate is per passenger-km; enter your fare as the cost.", tip:"For many busy routes, suburban rail has low emissions per passenger."},
+  cycle: {name:"Bicycle / walking", mode:"active", emission:0, defaultEfficiency:1, defaultCost:0, label:"Not needed (leave as 1)", costLabel:"Trip cost (₹)", hint:"Direct tailpipe emissions are counted as zero.", tip:"Walking and cycling produce no direct tailpipe emissions and support a healthy lifestyle."}
+};
+const $ = id => document.getElementById(id);
+const vehicle = $("vehicle"), efficiency = $("efficiency"), unitCost = $("unitCost");
+let lastResult = null;
+function updateVehicleFields(reset=true){
+  const f=factors[vehicle.value];
+  $("efficiencyLabel").textContent=f.label;
+  $("costLabel").textContent=f.costLabel;
+  $("efficiencyHint").textContent=f.hint;
+  if(reset){efficiency.value=f.defaultEfficiency;unitCost.value=f.defaultCost;}
+  const isActive=f.mode==="active";
+  efficiency.disabled=isActive;
+  if(isActive) efficiency.value=1;
+}
+vehicle.addEventListener("change",()=>updateVehicleFields());
+$("resetForm").addEventListener("click",()=>{$("tripForm").reset();updateVehicleFields();});
+function estimate(distance,type,eff,cost){
+  const f=factors[type];
+  let co2=0, tripCost=0;
+  if(f.mode==="fuel"){
+    const litres=distance/eff;
+    co2=litres*f.emission;
+    tripCost=litres*cost;
+  }else if(f.mode==="electric"){
+    const kwh=distance*eff;
+    co2=distance*f.emission;
+    tripCost=kwh*cost;
+  }else if(f.mode==="distance"){
+    co2=distance*f.emission;
+    tripCost=(distance/eff)*cost;
+  }else if(f.mode==="public"){
+    co2=distance*f.emission;
+    tripCost=cost;
+  }else{
+    co2=0;tripCost=cost;
+  }
+  // A simple educational score based on estimated emissions per km, not a driving-safety score.
+  let score=type==="cycle"?100:type==="train"?92:type==="bus"?85:type==="ev"?80:type==="hybrid"?65:type==="diesel"?45:40;
+  return {co2,tripCost,perKm:co2/distance,score};
+}
+function fmt(n,d=2){return Number(n).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:0});}
+function getTrips(){try{return JSON.parse(localStorage.getItem("ecodriveTrips")||"[]")}catch(e){return []}}
+function saveTrips(trips){try{localStorage.setItem("ecodriveTrips",JSON.stringify(trips))}catch(e){alert("Browser storage is unavailable. Results are shown but may not be saved.");}}
+function renderHistory(){
+  const trips=getTrips();
+  $("tripCount").textContent=trips.length;
+  $("totalDistance").textContent=fmt(trips.reduce((s,t)=>s+t.distance,0))+" km";
+  $("totalCo2").textContent=fmt(trips.reduce((s,t)=>s+t.co2,0))+" kg";
+  $("totalCost").textContent="₹"+fmt(trips.reduce((s,t)=>s+t.cost,0),0);
+  const body=$("historyBody");
+  if(!trips.length){body.innerHTML='<tr><td colspan="5" class="empty">No trips yet. Add your first trip above.</td></tr>';return;}
+  body.innerHTML=trips.slice().reverse().slice(0,15).map(t=>`<tr><td>${escapeHtml(t.name)}</td><td>${escapeHtml(t.vehicleName)}</td><td>${fmt(t.distance)} km</td><td>${fmt(t.co2)} kg</td><td>₹${fmt(t.cost,0)}</td></tr>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("tripForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const distance=Number($("distance").value), type=vehicle.value, eff=Number(efficiency.value), cost=Number(unitCost.value);
+  if(!(distance>0)||!(eff>0)||cost<0){alert("Please enter valid positive distance and efficiency, and a non-negative price.");return;}
+  const r=estimate(distance,type,eff,cost), f=factors[type];
+  lastResult=r;
+  $("tripCo2").innerHTML=fmt(r.co2)+' <span>kg CO₂</span>';
+  $("tripCost").textContent="₹"+fmt(r.tripCost,0);
+  $("perKm").textContent=fmt(r.perKm,3)+" kg";
+  $("scorePill").textContent=r.score+"/100 eco score";
+  $("scoreBar").style.width=r.score+"%";
+  $("scoreText").textContent=r.score>=85?"Excellent low-emission travel choice!":r.score>=65?"A relatively greener option. Try reducing unnecessary trips.":"There may be lower-emission travel options for this journey.";
+  $("resultSubtitle").textContent=f.name+" · "+fmt(distance)+" km journey";
+  $("tipBox").textContent="💡 "+f.tip;
+  const trips=getTrips();
+  trips.push({name:$("tripName").value.trim()||"Journey",vehicleName:f.name,distance,co2:r.co2,cost:r.tripCost,date:new Date().toISOString()});
+  saveTrips(trips.slice(-100));renderHistory();
+});
+$("clearHistory").addEventListener("click",()=>{
+  if(confirm("Delete all saved trip history from this browser?")){saveTrips([]);renderHistory();}
+});
+updateVehicleFields();
+renderHistory();
+</script>
+</body>
+</html>
